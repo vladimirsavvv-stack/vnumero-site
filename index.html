@@ -4570,6 +4570,31 @@ main{ padding-top:max(60px, calc((100svh - 470px) / 2)) !important; }
   .tagline{ font-size:11px !important; }
 }
 @media (max-width: 360px){ .tagline{ font-size:10px !important; letter-spacing:.14em !important; } }
+/* ═══ Кармічний урок 2027 ═══ */
+#bridge-text{ display:none !important; }
+.vn-lesson{ text-align:center; max-width:720px; margin-left:auto !important; margin-right:auto !important; opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; }
+.vn-lesson.in{ opacity:1; transform:none; }
+.vn-lesson-num{ font-family:var(--serif); font-size:120px; line-height:1; color:#f1d699; text-shadow:0 0 40px rgba(233,190,100,.45); margin:6px 0 4px; }
+.vn-lesson-name{ font-family:var(--serif); font-style:italic; font-weight:400; font-size:40px; color:var(--ivory); margin:0 0 22px; }
+.vn-lesson-text{ font-size:16px; line-height:1.75; color:rgba(243,238,226,.85); max-width:560px; margin:0 auto 22px; }
+.vn-lesson-trap{ text-align:left; max-width:560px; margin:0 auto 34px; padding:16px 20px; border-left:2px solid var(--gold); background:rgba(201,169,97,.07);
+  font-size:15px; line-height:1.65; color:rgba(243,238,226,.85); }
+.vn-lesson-trap b{ color:#f1d699; font-weight:600; }
+.vn-lesson-bridge{ max-width:560px; margin:0 auto 26px; padding-top:28px; border-top:1px solid rgba(201,169,97,.25); font-size:15.5px; line-height:1.7; color:rgba(243,238,226,.82); }
+.vn-lesson-bridge p{ margin:0 0 8px; }
+.vn-lesson-bridge b{ color:#f1d699; font-weight:500; }
+.vn-lesson-bridge em{ color:var(--gold); }
+.vn-lesson-bridge ul{ list-style:none; padding:0; margin:14px 0 0; text-align:left; display:inline-block; }
+.vn-lesson-bridge li{ position:relative; padding-left:22px; margin:8px 0; }
+.vn-lesson-bridge li::before{ content:'✦'; position:absolute; left:0; color:var(--gold); font-size:12px; top:3px; }
+#lesson-cta{ display:inline-block; }
+.vn-lesson-again{ display:block; margin:22px auto 0; background:none; border:0; cursor:pointer; font-family:var(--sans); font-size:13.5px; color:var(--gold);
+  text-decoration:underline; text-underline-offset:5px; text-decoration-color:rgba(201,169,97,.4); }
+@media (max-width:760px){
+  .vn-lesson{ padding-left:22px !important; padding-right:22px !important; }
+  .vn-lesson-num{ font-size:96px; } .vn-lesson-name{ font-size:33px; }
+  #lesson-cta{ display:block; width:100%; }
+}
 /* сніг і «Хіт сезону» */
 #readings-panel .vn-flag{ position:relative; overflow:hidden; }
 #readings-panel .vn-flag-ico, #readings-panel .vn-flag-body{ position:relative; z-index:1; }
@@ -4617,7 +4642,7 @@ main{ padding-top:max(60px, calc((100svh - 470px) / 2)) !important; }
       <div class="result-overlay-eyebrow">ТВОЄ ЧИСЛО ДОЛІ</div>
       <div class="result-overlay-number" id="overlay-number">—</div>
       <div class="result-overlay-text" id="overlay-text"></div>
-      <button class="cta-link" id="overlay-continue" type="button">Дізнатись більше</button>
+      <button class="cta-link" id="overlay-continue" type="button">Дізнатись мій кармічний урок 2027 ↓</button>
     </div>
   </div>
 
@@ -4806,6 +4831,25 @@ main{ padding-top:max(60px, calc((100svh - 470px) / 2)) !important; }
       </p>
     </section>
 
+    <section class="panel vn-lesson" id="lesson-2027" hidden>
+      <div class="panel-eyebrow">ТВІЙ КАРМІЧНИЙ УРОК 2027</div>
+      <div class="vn-lesson-num" id="lesson-num">—</div>
+      <h2 class="vn-lesson-name" id="lesson-name"></h2>
+      <p class="vn-lesson-text" id="lesson-text"></p>
+      <div class="vn-lesson-trap"><b>⚠ Пастка року:</b> <span id="lesson-trap"></span></div>
+      <div class="vn-lesson-bridge">
+        <p>Урок <b id="lesson-name2"></b> — лише напрям. А рік складається з конкретики.</p>
+        <p>У розборі <em>«Як зробити 2027 найкращим роком твого життя?»</em> я покажу:</p>
+        <ul>
+          <li>у які місяці діяти, а в які — готуватися</li>
+          <li>де твої гроші, кохання і удача у 2027</li>
+          <li>які родові сценарії можуть повторитися — і як їх обійти</li>
+        </ul>
+      </div>
+      <button class="cta-link" id="lesson-cta" type="button">Хочу свій найкращий 2027</button>
+      <button class="vn-lesson-again" id="lesson-again" type="button">Порахувати для близької людини ↻</button>
+    </section>
+
     <section class="panel pain-panel reveal-on-scroll" id="pain-panel">
       <h2 class="panel-title pain-title">Знайомо?</h2>
       <div class="pain-list">
@@ -4821,27 +4865,6 @@ main{ padding-top:max(60px, calc((100svh - 470px) / 2)) !important; }
           <span class="vn-next-txt">Розкрити свій сценарій</span>
           <span class="vn-next-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
         </a>
-      </div>
-    </section>
-
-    <section class="panel reveal-on-scroll" id="founder-panel">
-      <div class="panel-eyebrow">МЕТОД, ЩО ПОЄДНАВ 5 СИСТЕМ</div>
-      <div class="author-photo">
-        <img src="images/author-2.webp" loading="lazy" decoding="async" alt="Володимир, творець VNUMERO" width="230" height="230">
-      </div>
-      <blockquote class="author-quote">
-        <p>Я — Володимир, творець <em>VNUMERO</em>. Понад 3 роки я досліджую, як дата народження пов’язана з тим, що відбувається в житті людини: з її рішеннями, стосунками, грошима і сценаріями, які повторюються.</p>
-        <p>Я вивчив 5 нумерологічних систем і зрозумів, що ці знання можна подати набагато простіше й цікавіше. Так з’явився VNUMERO — простір, де нумерологія допомагає по-новому поглянути на себе та своє життя.</p>
-        <p>Моя мета — допомогти тобі краще пізнати себе, помітити закономірності у власному житті та впевненіше обирати свій шлях.</p>
-      </blockquote>
-
-      <p class="systems-label">СИСТЕМИ, З ЯКИМИ ПРАЦЮЮ</p>
-      <div class="system-tags">
-        <span class="system-tag">Піфагорійська</span>
-        <span class="system-tag">Халдейська</span>
-        <span class="system-tag">Ведична</span>
-        <span class="system-tag">Китайська</span>
-        <span class="system-tag">Матриця долі</span>
       </div>
     </section>
 
@@ -4863,36 +4886,37 @@ main{ padding-top:max(60px, calc((100svh - 470px) / 2)) !important; }
           </span>
           <span class="vn-flag-body">
             <span class="vn-flag-badge"><span aria-hidden="true">❄</span> Хіт сезону</span>
-            <h3>Яким буде твій 2027?</h3>
-            <span class="offer-key">Прогноз на кожен місяць</span>
+            <h3>Як зробити 2027 найкращим роком твого життя?</h3>
+            <span class="offer-key">Прогноз на кожен місяць і кармічний урок року</span>
             <span class="vn-flag-desc">Твій рік місяць за місяцем: куди рухатись, що складеться легко і як пройти випробування.</span>
             <span class="vn-flag-list">
-              <span><b>01</b>На що варто спрямувати сили цього року</span>
-              <span><b>02</b>Кохання, фінанси, удача — що чекає у 2027</span>
-              <span><b>03</b>Що складатиметься легко — щомісяця</span>
-              <span><b>04</b>Можливі труднощі й як їх пройти</span>
-              <span><b>05</b>Індивідуальний календар змін на весь рік</span>
+              <span><b>01</b>Твій кармічний урок 2027 — і як його пройти</span>
+              <span><b>02</b>Прогноз на кожен місяць: коли діяти, а коли зупинитися</span>
+              <span><b>03</b>Кохання, фінанси, удача — що чекає у 2027</span>
+              <span><b>04</b>Родові програми й сценарії, які можуть повторитися цього року</span>
+              <span><b>05</b>Можливі труднощі — і як їх пройти</span>
+              <span><b>06</b>Особистий календар змін на весь рік</span>
             </span>
             <span class="vn-flag-note">Розрахунок індивідуальний — за твоєю датою народження.<br>PDF-розбір + особистий голосовий коментар.</span>
             <span class="vn-flag-buy">
-              <span class="vn-flag-term">Готовність — протягом 5 робочих днів</span>
+              <span class="vn-flag-term">Готовність — протягом 5 робочих днів · Спеціальна ціна до 31 грудня</span>
             </span>
-            <span class="cta-link vn-flag-btn">Хочу свій 2027</span>
+            <span class="cta-link vn-flag-btn">Хочу свій найкращий 2027</span>
           </span>
         </button>
       </div>
 
       <div class="offer-grid">
-        <button class="offer-card reading-detail-btn vn-big" type="button" data-reading="karma">
-          <span class="vn-big-head"><span class="vn-big-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path class="b-draw" pathLength="1" d="M12 12c-2-2.6-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.4 5.5-4s3.6-4 5.5-4a4 4 0 0 1 0 8c-1.9 0-3.5-1.4-5.5-4z"/><circle class="b-spark" r="1.7" fill="#fff1c9" stroke="none"><animateMotion dur="5s" repeatCount="indefinite" path="M12 12c-2-2.6-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.4 5.5-4s3.6-4 5.5-4a4 4 0 0 1 0 8c-1.9 0-3.5-1.4-5.5-4z"/></circle></svg></span><h3>Карта кармічних уроків</h3></span>
-          <p class="offer-key">«Чому те саме повторюється знову і знову?»</p>
-          <p>Які уроки тобі належить пройти, які родові програми в тобі закладені і хто твої кармічні вчителі — батьки, діти, партнер. І головне: як змінити сценарій життя на свою користь.</p>
-          <span class="offer-cta">Детальніше →</span>
-        </button>
         <button class="offer-card reading-detail-btn vn-big" type="button" data-reading="momchild">
           <span class="vn-big-head"><span class="vn-big-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle class="b-draw" pathLength="1" cx="8.3" cy="7" r="2.7"/><path class="b-draw" pathLength="1" d="M3.4 21v-3.1a4.9 4.9 0 0 1 9.8 0V21"/><circle class="b-draw" pathLength="1" cx="17.2" cy="11.6" r="1.9"/><path class="b-draw" pathLength="1" d="M14 21v-1.7a3.2 3.2 0 0 1 6.4 0V21"/><path class="b-draw b-q" pathLength="1" d="M10.6 5.1C13.4 2.6 17.2 4.6 17.2 9.4"/><circle class="b-spark" r="1.5" fill="#fff1c9" stroke="none"><animateMotion dur="4s" repeatCount="indefinite" path="M10.6 5.1C13.4 2.6 17.2 4.6 17.2 9.4C17.2 4.6 13.4 2.6 10.6 5.1"/></circle></svg></span><h3>Мама і дитина</h3></span>
           <p class="offer-key">«Чого ви вчите одне одного?»</p>
           <p>Чому дитина прийшла саме до тебе, які в неї таланти і як говорити з нею, щоб вона чула. Плюс персональні інструкції: виховання, настрій, хобі — і куди її спрямувати.</p>
+          <span class="offer-cta">Детальніше →</span>
+        </button>
+        <button class="offer-card reading-detail-btn vn-big" type="button" data-reading="finance">
+          <span class="vn-big-head"><span class="vn-big-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><ellipse class="b-draw" pathLength="1" cx="12" cy="6.5" rx="6.5" ry="2.4"/><path class="b-draw" pathLength="1" d="M5.5 6.5v3.4c0 1.3 2.9 2.4 6.5 2.4s6.5-1.1 6.5-2.4V6.5"/><path class="b-draw" pathLength="1" d="M5.5 9.9v3.4c0 1.3 2.9 2.4 6.5 2.4s6.5-1.1 6.5-2.4V9.9"/><path class="b-draw" pathLength="1" d="M5.5 13.3v3.4c0 1.3 2.9 2.4 6.5 2.4s6.5-1.1 6.5-2.4v-3.4"/><circle class="b-spark" r="1.4" fill="#fff1c9" stroke="none"><animateMotion dur="3.2s" repeatCount="indefinite" path="M18.5 17c0 3-3 4.5-6.5 4.5S5.5 20 5.5 17"/></circle></svg></span><h3>Фінансовий код</h3></span>
+          <p class="offer-key">«Де мої найбільші гроші?»</p>
+          <p>Твій фінансовий період, що виснажує гаманець і де точки росту. Плюс персональні рекомендації щодо роботи, інвестицій і бізнесу.</p>
           <span class="offer-cta">Детальніше →</span>
         </button>
       </div>
@@ -4900,12 +4924,32 @@ main{ padding-top:max(60px, calc((100svh - 470px) / 2)) !important; }
       <div class="vn-req-head">
         <div class="panel-eyebrow">ЗА КОНКРЕТНИМ ЗАПИТОМ</div>
         <h3 class="vn-req-title">Одна тема — один глибокий розбір</h3>
-        <p class="vn-req-sub">Гроші, кохання чи жива розмова зі мною — обери, що зараз найважливіше.</p>
+        <p class="vn-req-sub">Кохання чи жива розмова зі мною — обери, що зараз найважливіше.</p>
       </div>
       <div class="readings-list vn-req-list">
-        <button type="button" class="reading-detail-btn vn-req" data-reading="finance"><span class="vn-req-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="a-coin"><circle pathLength="1" cx="12" cy="12" r="8.5"/><path pathLength="1" d="M14.8 9.2c-.5-.9-1.6-1.5-2.8-1.5-1.6 0-2.8.9-2.8 2.1 0 2.8 5.6 1.5 5.6 4.3 0 1.2-1.2 2.1-2.8 2.1-1.3 0-2.4-.6-2.9-1.6M12 6v1.7M12 16.3V18"/></g></svg></span><span class="vn-req-body"><b>Фінансовий код</b><i>Де твої найбільші гроші</i></span><span class="vn-req-arrow" aria-hidden="true">→</span></button>
         <button type="button" class="reading-detail-btn vn-req" data-reading="love"><span class="vn-req-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="a-heart"><path pathLength="1" d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></g></svg></span><span class="vn-req-body"><b>Карта кохання</b><i>Чому приходять не ті — і коли прийде твоя людина</i></span><span class="vn-req-arrow" aria-hidden="true">→</span></button>
         <button type="button" class="reading-detail-btn vn-req" data-reading="consultation"><span class="vn-req-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 5.5h16v10H9l-5 4z"/><circle class="a-dot a-d1" cx="8.5" cy="10.5" r=".9" fill="currentColor"/><circle class="a-dot a-d2" cx="12" cy="10.5" r=".9" fill="currentColor"/><circle class="a-dot a-d3" cx="15.5" cy="10.5" r=".9" fill="currentColor"/></svg></span><span class="vn-req-body"><b>Особиста консультація</b><i>Жива розмова зі мною</i></span><span class="vn-req-arrow" aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="panel reveal-on-scroll" id="founder-panel">
+      <div class="panel-eyebrow">ХТО ГОТУЄ ТВІЙ РОЗБІР</div>
+      <div class="author-photo">
+        <img src="images/author-2.webp" loading="lazy" decoding="async" alt="Володимир, творець VNUMERO" width="230" height="230">
+      </div>
+      <blockquote class="author-quote">
+        <p>Я — Володимир, творець <em>VNUMERO</em>. Понад 3 роки я досліджую, як дата народження пов’язана з тим, що відбувається в житті людини: з її рішеннями, стосунками, грошима і сценаріями, які повторюються.</p>
+        <p>Я вивчив 5 нумерологічних систем і зрозумів, що ці знання можна подати набагато простіше й цікавіше. Так з’явився VNUMERO — простір, де нумерологія допомагає по-новому поглянути на себе та своє життя.</p>
+        <p>Моя мета — допомогти тобі краще пізнати себе, помітити закономірності у власному житті та впевненіше обирати свій шлях.</p>
+      </blockquote>
+
+      <p class="systems-label">СИСТЕМИ, З ЯКИМИ ПРАЦЮЮ</p>
+      <div class="system-tags">
+        <span class="system-tag">Піфагорійська</span>
+        <span class="system-tag">Халдейська</span>
+        <span class="system-tag">Ведична</span>
+        <span class="system-tag">Китайська</span>
+        <span class="system-tag">Матриця долі</span>
       </div>
     </section>
 
@@ -4944,9 +4988,9 @@ main{ padding-top:max(60px, calc((100svh - 470px) / 2)) !important; }
     </section>
 
     <section class="panel reveal-on-scroll final-cta">
-      <h2 class="panel-title">Яким буде твій 2027?</h2>
+      <h2 class="panel-title">Як зробити 2027 найкращим роком твого життя?</h2>
       <p class="panel-body vn-final-sub">Дізнайся, поки рік не почався — і зустрінь його підготовленим.</p>
-      <button class="cta-link" id="final-2027" type="button">Отримати прогноз на 2027</button>
+      <button class="cta-link" id="final-2027" type="button">Хочу свій найкращий 2027</button>
     </section>
   </main>
 
@@ -5105,19 +5149,13 @@ main{ padding-top:max(60px, calc((100svh - 470px) / 2)) !important; }
 
   const readingDetails = {
     year2027: {
-      title: 'Яким буде твій 2027?',
-      intro: 'Розбір твого 2027 року місяць за місяцем: куди рухатись, що складеться легко, а де будуть випробування — і як їх пройти. Плюс твій особистий календар змін на весь рік. Розрахунок індивідуальний — за твоєю датою народження.',
-      points: [
-        'На що варто спрямувати сили цього року',
-        'Кохання, фінанси, удача — що чекає у 2027',
-        'Що складатиметься легко — щомісяця',
-        'Можливі труднощі й як їх пройти',
-        'Індивідуальний календар змін на весь рік'
-      ],
-      price: { new: '1999 грн', note: 'протягом 5 робочих днів' },
+      title: 'Як зробити 2027 найкращим роком твого життя?',
+      intro: 'Розбір твого 2027 року місяць за місяцем разом із кармічним уроком року. Розрахунок індивідуальний — за твоєю датою народження.',
+      points: ["Твій кармічний урок 2027 — і як його пройти", "Прогноз на кожен місяць: коли діяти, а коли зупинитися", "Кохання, фінанси, удача — що чекає у 2027", "Родові програми й сценарії, які можуть повторитися цього року", "Можливі труднощі — і як їх пройти", "Особистий календар змін на весь рік"],
+      price: { new: '2027 грн', note: 'протягом 5 робочих днів' },
       format: 'PDF-розбір + особистий голосовий коментар',
       ctaText: 'Замовити розбір',
-      orderMessage: 'Вітаю! Хочу замовити розбір «Яким буде твій 2027?» — 1999 грн.'
+      orderMessage: 'Вітаю! Хочу замовити розбір «Як зробити 2027 найкращим роком твого життя?» — 2027 грн.'
     },
     karma: {
       title: 'Карта кармічних уроків',
@@ -5946,12 +5984,42 @@ main{ padding-top:max(60px, calc((100svh - 470px) / 2)) !important; }
     }
   });
 
-  overlayContinue.addEventListener('click', () => {
-    closeOverlay();
-    const painSection = document.getElementById('pain-panel');
-    if (painSection){
-      setTimeout(() => painSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350);
-    }
+  // ── Кармічний урок 2027: день + місяць народження + 2027 → одна цифра (11 і 22 — майстер-уроки)
+  const LESSONS_2027 = {"1": ["Старт", "2027 відкриває новий дев'ятирічний цикл. Те, що ти почнеш цього року, задасть напрям на роки вперед. Рік не чекає твоєї готовності — він винагороджує тих, хто робить перший крок сам, без дозволу і без гарантій.", "чекати ідеального моменту і чужого схвалення. Те, що відкладеш у 2027, може відкластися на роки."], "2": ["Союз", "Цього року важливе приходить через людей: союзника, партнера, одну правильну розмову. Сила 2027 не в натиску, а в умінні домовлятися, чекати і бачити, хто справді поруч.", "розчинитися в інших. Погоджуватися, аби не було конфлікту, — і втратити власне «хочу»."], "3": ["Голос", "2027 вимагає бути почутим. Сказати те, що довго тримав у собі, показати свою роботу, свої бажання, себе. Рік відкриває двері тим, хто говорить, і зачиняє тим, хто чекає, поки помітять.", "розпорошитися: взятися за все одразу й нічого не довести до кінця. Найбільша втрата цього року — не гроші, а енергія."], "4": ["Фундамент", "Рік опори. Гроші, дім, здоров'я, робота — те, що ти збудуєш у 2027, триматиме тебе роками. Рік любить системність і не любить коротких шляхів.", "застрягнути в рутині й обов'язках — і перестати бачити, заради чого все це."], "5": ["Свобода", "Рік змін і руху. Нові люди, місця, рішення. 2027 виштовхує з того, що віджило, — і чим сильніше ти тримаєшся, тим різкіше це станеться.", "тікати замість змінювати. Імпульсивні рішення й витрати, про які потім шкодуєш."], "6": ["Дім", "У центрі року — родина, кохання, близькі. 2027 перевіряє, чи вмієш ти любити й піклуватися, не розчиняючи себе в інших.", "взяти на себе чуже. Рятувати всіх — і залишитися без сил і без вдячності."], "7": ["Тиша", "Рік паузи й глибини. Не час розкидатися — час зрозуміти себе, навчитися, переосмислити. Відповіді прийдуть, коли ти зменшиш шум навколо.", "закритися і відштовхнути людей. Самотність, яку видаєш за «мені так краще»."], "8": ["Сила", "Рік результату і грошей. Те, у що ти вкладався, починає повертатися. 2027 винагороджує сміливих у фінансових рішеннях і чесних у владі.", "контроль і жорсткість. Зосередитися на грошах — і втратити людей поруч."], "9": ["Завершення", "Рік закриття циклу. Відпустити те, що віджило: людей, роботу, звички, образи. Без цього новому у твоєму житті просто нема куди прийти.", "триматися за минуле з жалю чи страху — і тягнути старий вантаж у новий цикл."], "11": ["Інтуїція", "Майстер-урок. Цього року ти відчуватимеш, куди йти, раніше, ніж це стане очевидним для інших. 2027 вимагає одного: довіряти собі.", "сумніви й нервове виснаження. Знати, як правильно, — і не робити, бо «а раптом здалося»."], "22": ["Будівничий", "Майстер-урок. У 2027 ти здатен втілити масштабну ідею, яка змінить твоє життя надовго. Але лише крок за кроком, без стрибків.", "тиск власних очікувань. Хотіти все й одразу — і кинути, не побачивши швидкого результату."]};
+  function lesson2027(dateStr){
+    const d = dateStr.replace(/\D/g, '').slice(0, 4) + '2027';
+    let n = d.split('').reduce((a, c) => a + +c, 0);
+    while (n > 9 && n !== 11 && n !== 22) n = String(n).split('').reduce((a, c) => a + +c, 0);
+    return n;
+  }
+  const lessonSec = document.getElementById('lesson-2027');
+  let lessonReady = false;
+  function fillLesson(dateStr){
+    const n = lesson2027(dateStr), L = LESSONS_2027[n];
+    document.getElementById('lesson-num').textContent = n;
+    document.getElementById('lesson-name').textContent = '«' + L[0] + '»';
+    document.getElementById('lesson-name2').textContent = '«' + L[0] + '»';
+    document.getElementById('lesson-text').textContent = L[1];
+    const t = L[2]; document.getElementById('lesson-trap').textContent = t.charAt(0).toUpperCase() + t.slice(1);
+    lessonReady = true;
+    try { window.vnumeroTrack && vnumeroTrack('lesson_2027', { lesson: n }); } catch (e) {}
+  }
+  function showLesson(){
+    if (!lessonReady) return;
+    lessonSec.hidden = false;
+    requestAnimationFrame(() => lessonSec.classList.add('in'));
+    setTimeout(() => lessonSec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350);
+  }
+  revealBtn.addEventListener('click', () => {
+    if (window.isValidVnumeroDate && window.isValidVnumeroDate(dobInput.value)) fillLesson(dobInput.value);
+  });
+  overlayContinue.addEventListener('click', () => { closeOverlay(); showLesson(); });
+  resultClose.addEventListener('click', () => { if (lessonSec.hidden) showLesson(); });
+  document.getElementById('lesson-cta').addEventListener('click', () => openOrderModal('year2027'));
+  document.getElementById('lesson-again').addEventListener('click', () => {
+    dobInput.value = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => dobInput.focus(), 600);
   });
 
   const yesBtn = document.getElementById('yes-btn');
