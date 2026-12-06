@@ -4576,6 +4576,8 @@ main{ padding-top:max(60px, calc((100svh - 470px) / 2)) !important; }
 .result-overlay{ overflow:hidden; align-items:center !important; padding:0 !important; }
 .result-overlay-inner{ max-height:100%; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
   padding:72px 24px 40px !important; width:100%; max-width:520px !important; }
+.result-overlay-inner{ scrollbar-width:none; -ms-overflow-style:none; }
+.result-overlay-inner::-webkit-scrollbar{ display:none; width:0; height:0; }
 .result-close{ position:absolute !important; top:max(14px, env(safe-area-inset-top)) !important; right:14px !important; z-index:60 !important; background:rgba(10,8,6,.92) !important; }
 .ov-sub{ font-family:var(--serif); font-style:italic; font-size:20px; color:rgba(243,238,226,.75); margin:-8px 0 18px; }
 .ov-step[hidden]{ display:none !important; }
