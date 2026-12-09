@@ -5314,6 +5314,14 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
   //    і надсилає тобі повідомлення в Telegram.
   //    Поки порожньо — заявка просто пропускається, і людина
   //    одразу йде на оплату.
+  // «Розігрів» скрипта таблиці: поки людина заповнює форму, Google встигає його запустити —
+  // і після «Оплатити» лишається тільки створити рахунок.
+  let vnWarmAt = 0;
+  function vnWarm(){
+    if (Date.now() - vnWarmAt < 240000) return;
+    vnWarmAt = Date.now();
+    try { fetch(ORDER_ENDPOINT + '?ping=1', { mode: 'no-cors', cache: 'no-store' }).catch(() => {}); } catch (e) {}
+  }
   const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzznDbQYwcRvzpPN1t8mTcMDfA-aYI9ho1TJeLqSNfutt7xaiSm5QSqYWHvWZItsMmV/exec';
 
   // 2. Посилання на оплату для кожного продукту.
@@ -5356,6 +5364,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
   let currentReadingKey = null;
 
   function openReadingModal(key){
+    vnWarm();
     const data = readingDetails[key];
     if (!data) return;
     // аналітика: людина відкрила опис розбору
@@ -5589,6 +5598,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
   function openOrderModal(key){
     const data = readingDetails[key];
     if (!data) return;
+    vnWarm();
     // аналітика: людина відкрила форму замовлення
     try { window.vnumeroTrack && window.vnumeroTrack('begin_checkout', { currency:'UAH', value:parseInt(data.price.new, 10) || 0, items:[{ item_id:key, item_name:data.title }] }); } catch (e) {}
     if (!orderOpenedAt) orderOpenedAt = Date.now();
@@ -5738,7 +5748,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
     const tg = messenger === 'Telegram' ? orderTg.value.trim().replace(/^@/, '') : '';
     try { sessionStorage.setItem('vn_messenger', messenger); } catch (e) {}
     // термін підготовки — щоб показати його після повернення з оплати
-    try { sessionStorage.setItem('vn_term', /7/.test(data.price.note || '') ? '7' : '5'); } catch (e) {}
+    try { sessionStorage.setItem('vn_term', /7/.test(data.price.note || '') ? '7' : '5'); sessionStorage.setItem('vn_term_txt', /^протягом/.test(data.price.note || '') ? data.price.note : ''); } catch (e) {}
     try {
       sessionStorage.setItem('vn_hasnick', tg ? '1' : '0');
       let pretty = phoneValue();
@@ -5772,7 +5782,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
     const payWin = pay ? window.open('', '_blank') : null;
 
     orderSubmit.disabled = true;
-    orderSubmit.textContent = MONO_PAY ? 'Готуємо оплату…' : 'Обробляю…';
+    orderSubmit.textContent = MONO_PAY ? 'Відкриваємо оплату monobank…' : 'Обробляю…';
 
     let pageUrl = '';
     if (ORDER_ENDPOINT){
@@ -5898,7 +5908,8 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
                   value:parseInt(sessionStorage.getItem('vn_price') || '0', 10) || 0, items:[{ item_id:it[0] || 'reading', item_name:it[1] || 'Розбір' }] });
               }
             } catch (e) {}
-            const termTxt = 'протягом ' + term + ' робочих днів';
+            let termTxt = 'протягом ' + term + ' робочих днів';
+            try { termTxt = sessionStorage.getItem('vn_term_txt') || termTxt; } catch (e) {}
             const orderTxt = ' Номер замовлення — ' + order + '.';
             if (via === 'Telegram' && !hasNick){
               show('Оплату отримано ✓', ['Дякую! Я особисто підготую твій розбір ', ['b', termTxt], '.', ['br'], ['br'],
@@ -6078,6 +6089,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
     if (window.isValidVnumeroDate && window.isValidVnumeroDate(dobInput.value)) fillLesson(dobInput.value);
   });
   overlayContinue.addEventListener('click', () => {
+    try { vnWarm(); } catch (e) {}
     ovStep1.hidden = true; ovStep2.hidden = false;
     ovStep2.classList.remove('in'); void ovStep2.offsetWidth; ovStep2.classList.add('in');
     document.querySelector('.result-overlay-inner').scrollTop = 0;
