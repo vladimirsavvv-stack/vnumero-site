@@ -5913,7 +5913,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
             const orderTxt = ' Номер замовлення — ' + order + '.';
             if (via === 'Telegram' && !hasNick){
               show('Оплату отримано ✓', ['Дякую! Я особисто підготую твій розбір ', ['b', termTxt], '.', ['br'], ['br'],
-                ['b', 'Важливо: натисни кнопку нижче і надішли мені повідомлення'], ' — так я точно знайду тебе в Telegram і надішлю розбір.' + orderTxt], true);
+                'Щоб я міг надіслати його тобі в Telegram, просто напиши мені «Привіт» — кнопка нижче.' + orderTxt], true);
             } else if (via !== 'Telegram' && phonePretty){
               show('Оплату отримано ✓', ['Дякую! Я особисто підготую твій розбір ', ['b', termTxt], ' і надішлю його тобі ' + (via === 'Viber' ? 'у ' : 'в ') + via + ' на номер ',
                 ['b', phonePretty], '.' + orderTxt, ['br'], ['br'], ['i', 'Якщо в номері помилка — напиши мені, виправимо.']], true);
