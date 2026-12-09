@@ -5910,11 +5910,12 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
             // аналітика: оплата підтверджена (один раз на замовлення)
             try {
               const key = 'vn_paid_' + order;
-              if (!localStorage.getItem(key)){
+              const paidSum = Number(a.amount) || 0;
+              if (!localStorage.getItem(key) && !(paidSum > 0 && paidSum < 2)){   // тестові оплати (1 грн) в аналітику не йдуть
                 localStorage.setItem(key, '1');
                 const it = (sessionStorage.getItem('vn_item') || '|').split('|');
                 window.vnumeroTrack && window.vnumeroTrack('purchase', { transaction_id:order, currency:'UAH',
-                  value:parseInt(sessionStorage.getItem('vn_price') || '0', 10) || 0, items:[{ item_id:it[0] || 'reading', item_name:it[1] || 'Розбір' }] });
+                  value:paidSum || parseInt(sessionStorage.getItem('vn_price') || localStorage.getItem('vn_price') || '0', 10) || 0, items:[{ item_id:it[0] || 'reading', item_name:it[1] || 'Розбір' }] });
               }
             } catch (e) {}
             let termTxt = 'протягом ' + term + ' робочих днів';
@@ -5944,6 +5945,10 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
     })();
   })();
 
+  // перехід у Telegram-канал — в аналітику
+  document.querySelectorAll('.vn-ch-cta').forEach(a => a.addEventListener('click', () => {
+    try { window.vnumeroTrack && vnumeroTrack('telegram_cta_click', { cta_position: 'channel' }); } catch (e) {}
+  }, true));
   // фінальна кнопка внизу відкриває розбір 2027
   // картка-хіт уже показує все — одразу форма замовлення, без проміжного вікна
   ['final-2027', 'flag-2027'].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener('click', () => openOrderModal('year2027')); });
