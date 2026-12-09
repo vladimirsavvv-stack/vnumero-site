@@ -5746,14 +5746,19 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
     const data = readingDetails[orderKey];
     const messenger = orderMessenger();
     const tg = messenger === 'Telegram' ? orderTg.value.trim().replace(/^@/, '') : '';
-    try { sessionStorage.setItem('vn_messenger', messenger); } catch (e) {}
+    try { sessionStorage.setItem('vn_messenger', messenger); localStorage.setItem('vn_messenger', messenger); } catch (e) {}
     // термін підготовки — щоб показати його після повернення з оплати
-    try { sessionStorage.setItem('vn_term', /7/.test(data.price.note || '') ? '7' : '5'); sessionStorage.setItem('vn_term_txt', /^протягом/.test(data.price.note || '') ? data.price.note : ''); } catch (e) {}
+    // термін зберігаємо і в sessionStorage, і в localStorage: після оплати банк інколи повертає людину в нову вкладку
     try {
-      sessionStorage.setItem('vn_hasnick', tg ? '1' : '0');
+      const tt = /^протягом/.test(data.price.note || '') ? data.price.note : '';
+      sessionStorage.setItem('vn_term', /7/.test(data.price.note || '') ? '7' : '5'); sessionStorage.setItem('vn_term_txt', tt);
+      localStorage.setItem('vn_term_txt', tt);
+    } catch (e) {}
+    try {
+      sessionStorage.setItem('vn_hasnick', tg ? '1' : '0'); localStorage.setItem('vn_hasnick', tg ? '1' : '0');
       let pretty = phoneValue();
       if (iti && window.intlTelInputUtils) pretty = iti.getNumber(window.intlTelInputUtils.numberFormat.INTERNATIONAL) || pretty;
-      sessionStorage.setItem('vn_phone', pretty);
+      sessionStorage.setItem('vn_phone', pretty); localStorage.setItem('vn_phone', pretty);
     } catch (e) {}
     const payload = {
       product: data.title,
@@ -5860,12 +5865,16 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
 
     const title = document.getElementById('order-done-title');
     let via = 'Telegram';
-    try { via = sessionStorage.getItem('vn_messenger') || 'Telegram'; } catch (e) {}
+    try { via = sessionStorage.getItem('vn_messenger') || localStorage.getItem('vn_messenger') || 'Telegram'; } catch (e) {}
     const tgMsg = 'Вітаю! Я щойно оплатив/-ла замовлення ' + order + '.';
     let term = '5';
     try { term = sessionStorage.getItem('vn_term') === '7' ? '7' : '5'; } catch (e) {}
     let hasNick = true, phonePretty = '';
-    try { hasNick = sessionStorage.getItem('vn_hasnick') !== '0'; phonePretty = sessionStorage.getItem('vn_phone') || ''; } catch (e) {}
+    try {
+      const hn = sessionStorage.getItem('vn_hasnick') || localStorage.getItem('vn_hasnick');
+      hasNick = hn !== '0';
+      phonePretty = sessionStorage.getItem('vn_phone') || localStorage.getItem('vn_phone') || '';
+    } catch (e) {}
     // text — звичайний рядок або список шматків: 'текст', ['b', 'жирне'], ['i', 'курсив'], ['br']
     function show(head, text, withTg){
       title.textContent = head;
@@ -5909,7 +5918,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
               }
             } catch (e) {}
             let termTxt = 'протягом ' + term + ' робочих днів';
-            try { termTxt = sessionStorage.getItem('vn_term_txt') || termTxt; } catch (e) {}
+            try { termTxt = sessionStorage.getItem('vn_term_txt') || localStorage.getItem('vn_term_txt') || termTxt; } catch (e) {}
             const orderTxt = ' Номер замовлення — ' + order + '.';
             if (via === 'Telegram' && !hasNick){
               show('Оплату отримано ✓', ['Дякую! Я особисто підготую твій розбір ', ['b', termTxt], '.', ['br'], ['br'],
