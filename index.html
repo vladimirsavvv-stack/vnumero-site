@@ -5782,7 +5782,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
     const payWin = pay ? window.open('', '_blank') : null;
 
     orderSubmit.disabled = true;
-    orderSubmit.textContent = MONO_PAY ? 'Відкриваємо оплату monobank…' : 'Обробляю…';
+    orderSubmit.textContent = MONO_PAY ? 'Готуємо оплату…' : 'Обробляю…';
 
     let pageUrl = '';
     if (ORDER_ENDPOINT){
