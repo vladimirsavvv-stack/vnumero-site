@@ -4642,6 +4642,12 @@ a.ov2-alt{ text-decoration:none; text-align:center; box-sizing:border-box; }
 .vn-vnote-play{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:64px; height:64px; border-radius:50%; border:0; cursor:pointer;
   background:rgba(12,10,7,.55); color:#f1d699; font-size:24px; padding-left:5px; box-shadow:0 0 0 1px rgba(241,214,153,.6); backdrop-filter:blur(2px); }
 .vn-vnote.playing .vn-vnote-play{ opacity:0; }
+.vn-vnote.playing:not(.sound) .vn-vnote-circle{ animation:none; }
+.vn-vnote-sound{ position:absolute; left:50%; bottom:12px; transform:translateX(-50%); width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-size:14px;
+  background:rgba(12,10,7,.65); box-shadow:0 0 0 1px rgba(241,214,153,.5); pointer-events:none; }
+.vn-vnote.sound .vn-vnote-sound{ display:none; }
+.vn-vnote video::cue{ opacity:0; }
+.vn-vnote-sub{ min-height:3.1em; max-width:360px; margin:14px auto 0; text-align:center; font-family:var(--sans); font-size:16px; line-height:1.5; font-weight:500; color:#fff4d6; }
 @media (prefers-reduced-motion: no-preference){ .vn-vnote:not(.playing):not(.done) .vn-vnote-circle{ animation:vnPulse 2.4s ease-in-out infinite; } }
 @keyframes vnPulse{ 0%,100%{ box-shadow:0 0 0 1px rgba(201,169,97,.5), 0 14px 40px rgba(0,0,0,.55), 0 0 30px rgba(233,190,100,.15); }
   50%{ box-shadow:0 0 0 1px rgba(241,214,153,.9), 0 14px 40px rgba(0,0,0,.55), 0 0 55px rgba(233,190,100,.4); } }
@@ -4742,11 +4748,15 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
         <div class="ov2-bridge" id="lesson-bridge"></div>
         <div class="vn-vnote" id="vn-vnote">
           <div class="vn-vnote-circle">
-            <video id="vn-vnote-video" src="video/vnote.mp4" poster="video/vnote-poster.jpg" playsinline preload="metadata"></video>
+            <video id="vn-vnote-video" src="video/vnote.mp4" poster="video/vnote-poster.jpg" playsinline muted loop preload="metadata">
+              <track kind="captions" src="video/vnote.vtt" srclang="uk" default>
+            </video>
+            <span class="vn-vnote-sound" id="vn-vnote-sound" aria-hidden="true">🔇</span>
             <svg class="vn-vnote-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" class="bg"/><circle cx="50" cy="50" r="48" class="fg" id="vn-vnote-prog" pathLength="1"/></svg>
             <button class="vn-vnote-play" id="vn-vnote-play" type="button" aria-label="Відтворити відео">▶</button>
           </div>
-          <div class="vn-vnote-cap"><b>Повідомлення від Володимира</b><span id="vn-vnote-dur">натисни, щоб послухати</span></div>
+          <div class="vn-vnote-sub" id="vn-vnote-sub" aria-live="polite"></div>
+          <div class="vn-vnote-cap"><b>Повідомлення від Володимира</b><span id="vn-vnote-dur">🔊 торкнись, щоб увімкнути звук</span></div>
         </div>
         <button class="cta-link" id="lesson-cta" type="button">Хочу свій найкращий 2027</button>
         <a class="ov2-alt" id="lesson-tg" href="https://t.me/vnumero_manager" target="_blank" rel="noopener">Є питання? Напиши в Telegram</a>
@@ -6159,24 +6169,39 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
   });
   // закрили крок 2 хрестиком — більше не повертаємо
   resultClose.addEventListener('click', () => { lessonReturnTop = null; });
-  // ── відеокружечок
+  // ── відеокружечок: стартує сам без звуку, коли його видно; торкання — з початку і зі звуком
   (function(){
     const v = document.getElementById('vn-vnote-video'), btn = document.getElementById('vn-vnote-play'),
-          prog = document.getElementById('vn-vnote-prog'), box = document.getElementById('vn-vnote'), cap = document.getElementById('vn-vnote-dur');
+          prog = document.getElementById('vn-vnote-prog'), box = document.getElementById('vn-vnote'),
+          cap = document.getElementById('vn-vnote-dur'), sub = document.getElementById('vn-vnote-sub');
     if (!v) return;
-    const fmt = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
-    v.addEventListener('loadedmetadata', () => { if (isFinite(v.duration)) cap.textContent = '▶ ' + fmt(v.duration) + ' · натисни, щоб послухати'; });
-    function toggle(){
-      if (v.paused){ v.muted = false; v.play().catch(() => {}); box.classList.add('playing');
-        try { window.vnumeroTrack && vnumeroTrack('video_note_play', {}); } catch (e) {} }
+    let withSound = false;
+    // субтитри: показуємо самі під колом (великим шрифтом), а не поверх відео
+    function hookTrack(){
+      const tr = v.textTracks && v.textTracks[0]; if (!tr) return;
+      tr.mode = 'hidden';
+      tr.addEventListener('cuechange', () => { const c = tr.activeCues && tr.activeCues[0]; sub.textContent = c ? c.text : ''; });
+    }
+    hookTrack(); v.addEventListener('loadedmetadata', hookTrack);
+    function mutedStart(){ if (withSound) return; v.muted = true; v.play().then(() => box.classList.add('playing')).catch(() => {}); }
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) mutedStart();
+      else if (!withSound) { v.pause(); box.classList.remove('playing'); }
+    }), { threshold: 0.6 });
+    io.observe(box);
+    function tap(){
+      if (!withSound){
+        withSound = true; v.loop = false; v.muted = false; v.currentTime = 0;
+        v.play().catch(() => {}); box.classList.add('playing', 'sound'); cap.textContent = 'грає зі звуком · торкнись, щоб зупинити';
+        try { window.vnumeroTrack && vnumeroTrack('video_note_play', {}); } catch (e) {}
+      } else if (v.paused){ v.play().catch(() => {}); box.classList.add('playing'); }
       else { v.pause(); box.classList.remove('playing'); }
     }
-    btn.addEventListener('click', toggle); v.addEventListener('click', toggle);
+    btn.addEventListener('click', tap); v.addEventListener('click', tap);
     v.addEventListener('timeupdate', () => { if (v.duration) prog.style.strokeDashoffset = String(1 - v.currentTime / v.duration); });
-    v.addEventListener('ended', () => { box.classList.remove('playing'); box.classList.add('done'); });
-    // закрили вікно чи повернулись на крок 1 — зупиняємо
+    v.addEventListener('ended', () => { box.classList.remove('playing'); box.classList.add('done'); cap.textContent = '↻ торкнись, щоб переглянути ще раз'; withSound = false; v.loop = true; });
     ['result-close', 'lesson-back', 'lesson-cta', 'lesson-all', 'lesson-again'].forEach(id => {
-      const el = document.getElementById(id); if (el) el.addEventListener('click', () => { v.pause(); box.classList.remove('playing'); });
+      const el = document.getElementById(id); if (el) el.addEventListener('click', () => { v.pause(); v.muted = true; withSound = false; box.classList.remove('playing', 'sound'); });
     });
   })();
   document.getElementById('order-ask').addEventListener('click', () => { try { window.vnumeroTrack && vnumeroTrack('telegram_cta_click', { cta_position: 'order_form' }); } catch (e) {} });
