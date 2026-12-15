@@ -5654,6 +5654,8 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
     document.documentElement.classList.remove('vn-modal-lock');
     orderModal.classList.remove('open');
     orderModal.setAttribute('aria-hidden', 'true');
+    // форму відкрили з кроку 2 — повертаємо людину туди ж, на те саме місце
+    if (typeof window.vnReopenLesson === 'function') window.vnReopenLesson();
   }
 
   orderClose.addEventListener('click', closeOrderModal);
@@ -6136,7 +6138,21 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
     document.querySelector('.result-overlay-inner').scrollTop = 0;
     try { window.vnumeroTrack && vnumeroTrack('lesson_2027', { lesson: document.getElementById('lesson-num').textContent }); } catch (e) {}
   });
-  document.getElementById('lesson-cta').addEventListener('click', () => { closeOverlay(); setTimeout(() => openOrderModal('year2027'), 250); });
+  let lessonReturnTop = null;
+  window.vnReopenLesson = function(){
+    if (lessonReturnTop === null) return;
+    const top = lessonReturnTop; lessonReturnTop = null;
+    resultOverlay.classList.add('open');
+    resultOverlay.setAttribute('aria-hidden', 'false');
+    ovStep1.hidden = true; ovStep2.hidden = false;
+    requestAnimationFrame(() => { document.querySelector('.result-overlay-inner').scrollTop = top; });
+  };
+  document.getElementById('lesson-cta').addEventListener('click', () => {
+    lessonReturnTop = document.querySelector('.result-overlay-inner').scrollTop;
+    closeOverlay(); setTimeout(() => openOrderModal('year2027'), 250);
+  });
+  // закрили крок 2 хрестиком — більше не повертаємо
+  resultClose.addEventListener('click', () => { lessonReturnTop = null; });
   // ── відеокружечок
   (function(){
     const v = document.getElementById('vn-vnote-video'), btn = document.getElementById('vn-vnote-play'),
