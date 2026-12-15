@@ -5412,8 +5412,8 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
     });
     readingModalPrice.innerHTML = renderPriceHtml(data.price);
     readingModalFormat.textContent = data.format
-      ? 'Формат: ' + data.format + '. Готую особисто.'
-      : 'Готую особисто.';
+      ? 'Формат: ' + data.format + (key === 'consultation' ? '.' : '. Готую особисто.')
+      : (key === 'consultation' ? '' : 'Готую особисто.');
     const until = data.price.until ? data.price.until + ' · ' : '';
     readingModalTerm.textContent = data.price.note ? until + 'Термін: ' + data.price.note : until.replace(' · ', '');
     if (data.option){
