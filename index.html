@@ -4578,12 +4578,14 @@ main{ padding-top:max(60px, calc((100svh - 470px) / 2)) !important; }
 /* гортається вміст, а не все вікно — хрестик завжди на місці */
 .result-overlay{ overflow:hidden; align-items:center !important; padding:0 !important; }
 .result-overlay-inner{ max-height:100%; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
-  padding:72px 24px 40px !important; width:100%; max-width:600px !important; }
+  padding:72px max(24px, calc(50% - 300px)) 40px !important; width:100% !important; max-width:none !important; height:100%; box-sizing:border-box; }
 .result-overlay-inner{ scrollbar-width:none; -ms-overflow-style:none; }
 .result-overlay-inner::-webkit-scrollbar{ display:none; width:0; height:0; }
 .result-close{ position:absolute !important; top:max(14px, env(safe-area-inset-top)) !important; right:14px !important; z-index:60 !important; background:rgba(10,8,6,.92) !important; }
 .ov-sub{ font-family:var(--serif); font-style:italic; font-size:20px; color:rgba(243,238,226,.75); margin:-8px 0 18px; }
 .ov-step[hidden]{ display:none !important; }
+.result-overlay-inner{ display:flex !important; flex-direction:column; }
+.ov-step{ margin:auto 0; width:100%; flex-shrink:0; }
 #ov-step2.in{ animation:ovIn .6s ease both; }
 @keyframes ovIn{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
 .ov2-num{ font-family:var(--serif); font-weight:300; font-size:110px; line-height:1; color:#f1d699; text-shadow:0 0 40px rgba(233,190,100,.5); margin:6px 0 2px; }
@@ -4622,7 +4624,8 @@ main{ padding-top:max(60px, calc((100svh - 470px) / 2)) !important; }
 .ov2-alt{ display:block; width:100%; max-width:340px; margin:12px auto 0; padding:15px 18px; cursor:pointer; border-radius:2px;
   background:transparent; border:1px solid rgba(201,169,97,.6); color:#f1d699; font-family:var(--sans); font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
 .ov2-alt:hover{ background:rgba(201,169,97,.1); }
-.ov2-links{ display:flex; justify-content:space-between; gap:12px; max-width:340px; margin:20px auto 0; }
+.ov2-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px 26px; max-width:420px; margin:20px auto 0; }
+.ov2-links #lesson-again{ flex-basis:100%; text-align:center; }
 a.ov2-alt{ text-decoration:none; text-align:center; box-sizing:border-box; }
 /* відеокружечок */
 .vn-vnote{ display:flex; flex-direction:column; align-items:center; margin:6px 0 24px; }
@@ -4747,7 +4750,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
         <div class="ov2-links">
           <button type="button" id="lesson-back">← Крок 1</button>
           <button type="button" id="lesson-all">Усі розбори</button>
-          <button type="button" id="lesson-again">Для близької ↻</button>
+          <button type="button" id="lesson-again">Порахувати для близької людини ↻</button>
         </div>
       </div>
     </div>
