@@ -4651,11 +4651,10 @@ a.ov2-alt{ text-decoration:none; text-align:center; box-sizing:border-box; }
 .vn-vnote.playing .vn-vnote-play{ opacity:0; }
 .vn-vnote.playing:not(.sound) .vn-vnote-circle{ animation:none; }
 .vn-vnote-sound{ position:absolute; left:50%; bottom:12px; transform:translateX(-50%); width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-size:14px;
-  background:rgba(12,10,7,.65); box-shadow:0 0 0 1px rgba(241,214,153,.5); pointer-events:none; }
+  background:#2f6fd6; box-shadow:0 2px 8px rgba(0,0,0,.35), 0 0 0 1.5px rgba(255,255,255,.85); pointer-events:none; }
 .vn-vnote.sound .vn-vnote-sound{ display:none; }
 .vn-vnote video::cue{ opacity:0; }
-.vn-vnote-sub{ position:relative; box-sizing:border-box; width:100%; max-width:360px; min-height:calc(3em + 18px); margin:14px auto 0; padding:18px 8px 0; text-align:center; font-family:var(--sans); font-size:16px; line-height:1.5; font-weight:400; color:#e9d29e; letter-spacing:.01em; }
-.vn-vnote-sub::before{ content:''; position:absolute; left:50%; top:0; width:44px; height:1px; transform:translateX(-50%); background:linear-gradient(90deg,transparent,rgba(201,169,97,.85),transparent); }
+.vn-vnote-sub{ box-sizing:border-box; width:auto; max-width:330px; min-height:calc(2.9em + 26px); margin:18px auto 22px; padding:13px 20px; display:flex; align-items:center; justify-content:center; border-radius:16px; background:rgba(255,244,214,.06); border:1px solid rgba(201,169,97,.35); box-shadow:0 6px 24px rgba(0,0,0,.35); text-align:center; font-family:var(--sans); font-size:17px; line-height:1.45; font-weight:500; color:#fff7e3; }
 @media (prefers-reduced-motion: no-preference){ .vn-vnote:not(.playing):not(.done) .vn-vnote-circle{ animation:vnPulse 2.4s ease-in-out infinite; } }
 @keyframes vnPulse{ 0%,100%{ box-shadow:0 0 0 1px rgba(201,169,97,.5), 0 14px 40px rgba(0,0,0,.55), 0 0 30px rgba(233,190,100,.15); }
   50%{ box-shadow:0 0 0 1px rgba(241,214,153,.9), 0 14px 40px rgba(0,0,0,.55), 0 0 55px rgba(233,190,100,.4); } }
@@ -4759,7 +4758,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
             <video id="vn-vnote-video" src="video/vnote.mp4" poster="video/vnote-poster.jpg" playsinline muted loop preload="metadata">
               <track kind="captions" src="video/vnote.vtt" srclang="uk" default>
             </video>
-            <span class="vn-vnote-sound" id="vn-vnote-sound" aria-hidden="true">🔇</span>
+            <span class="vn-vnote-sound" id="vn-vnote-sound" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="#fff"/><path d="m16 9 5 6M21 9l-5 6"/></svg></span>
             <svg class="vn-vnote-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" class="bg"/><circle cx="50" cy="50" r="48" class="fg" id="vn-vnote-prog" pathLength="1"/></svg>
             <button class="vn-vnote-play" id="vn-vnote-play" type="button" aria-label="Відтворити відео">▶</button>
           </div>
