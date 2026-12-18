@@ -4654,7 +4654,8 @@ a.ov2-alt{ text-decoration:none; text-align:center; box-sizing:border-box; }
   background:rgba(12,10,7,.65); box-shadow:0 0 0 1px rgba(241,214,153,.5); pointer-events:none; }
 .vn-vnote.sound .vn-vnote-sound{ display:none; }
 .vn-vnote video::cue{ opacity:0; }
-.vn-vnote-sub{ box-sizing:border-box; width:100%; max-width:380px; min-height:calc(3em + 28px); margin:16px auto 0; padding:13px 8px; display:flex; align-items:center; justify-content:center; border-top:1px solid rgba(201,169,97,.55); border-bottom:1px solid rgba(201,169,97,.55); background:rgba(201,169,97,.07); text-align:center; font-family:var(--sans); font-size:16px; line-height:1.5; font-weight:500; color:#fff4d6; }
+.vn-vnote-sub{ position:relative; box-sizing:border-box; width:100%; max-width:360px; min-height:calc(3em + 18px); margin:14px auto 0; padding:18px 8px 0; text-align:center; font-family:var(--sans); font-size:16px; line-height:1.5; font-weight:400; color:#e9d29e; letter-spacing:.01em; }
+.vn-vnote-sub::before{ content:''; position:absolute; left:50%; top:0; width:44px; height:1px; transform:translateX(-50%); background:linear-gradient(90deg,transparent,rgba(201,169,97,.85),transparent); }
 @media (prefers-reduced-motion: no-preference){ .vn-vnote:not(.playing):not(.done) .vn-vnote-circle{ animation:vnPulse 2.4s ease-in-out infinite; } }
 @keyframes vnPulse{ 0%,100%{ box-shadow:0 0 0 1px rgba(201,169,97,.5), 0 14px 40px rgba(0,0,0,.55), 0 0 30px rgba(233,190,100,.15); }
   50%{ box-shadow:0 0 0 1px rgba(241,214,153,.9), 0 14px 40px rgba(0,0,0,.55), 0 0 55px rgba(233,190,100,.4); } }
