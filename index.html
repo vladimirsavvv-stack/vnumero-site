@@ -4755,7 +4755,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
         <div class="ov2-bridge" id="lesson-bridge"></div>
         <div class="vn-vnote" id="vn-vnote">
           <div class="vn-vnote-circle">
-            <video id="vn-vnote-video" src="video/vnote.mp4" poster="video/vnote-poster.jpg" playsinline muted loop preload="metadata">
+            <video id="vn-vnote-video" src="video/vnote.mp4" poster="video/vnote-poster.jpg" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback muted loop preload="metadata">
               <track kind="captions" src="video/vnote.vtt" srclang="uk" default>
             </video>
             <span class="vn-vnote-sound" id="vn-vnote-sound" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="#fff"/><path d="m16 9 5 6M21 9l-5 6"/></svg></span>
@@ -6182,6 +6182,12 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
           prog = document.getElementById('vn-vnote-prog'), box = document.getElementById('vn-vnote'),
           cap = document.getElementById('vn-vnote-dur'), sub = document.getElementById('vn-vnote-sub');
     if (!v) return;
+    // лишаємо кружечок на сторінці: не даємо телефону відкривати відео на весь екран
+    v.playsInline = true; v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
+    try { v.disablePictureInPicture = true; } catch(e){}
+    v.addEventListener('webkitbeginfullscreen', () => { setTimeout(() => { try { v.webkitExitFullscreen(); } catch(e){} try { v.play(); } catch(e){} }, 50); });
+    document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement === v) { try { document.exitFullscreen(); } catch(e){} } });
+    v.addEventListener('dblclick', e => e.preventDefault());
     let withSound = false;
     // субтитри: показуємо самі під колом (великим шрифтом), а не поверх відео
     function hookTrack(){
