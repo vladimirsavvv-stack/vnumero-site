@@ -4645,6 +4645,12 @@ a.ov2-alt{ text-decoration:none; text-align:center; box-sizing:border-box; }
 /* відеокружечок */
 .vn-vnote{ display:flex; flex-direction:column; align-items:center; margin:6px 0 24px; }
 .vn-vnote[hidden]{ display:none !important; }
+.ov2-offer{ text-align:center; margin:26px auto 14px; padding:18px 16px 16px; max-width:420px; border:1px solid rgba(201,169,97,.35); border-radius:16px; background:rgba(201,169,97,.06); }
+.ov2-offer-name{ font-family:var(--sans); font-size:14px; letter-spacing:.04em; color:rgba(243,238,226,.8); }
+.ov2-offer-price{ display:flex; justify-content:center; align-items:baseline; gap:14px; margin:8px 0 6px; white-space:nowrap; }
+.ov2-offer-price s{ font-family:var(--sans); font-size:18px; color:rgba(243,238,226,.5); text-decoration-thickness:1.5px; text-decoration-color:rgba(241,214,153,.8); }
+.ov2-offer-price span{ font-family:var(--serif); font-weight:600; font-size:38px; line-height:1; color:#f1d699; }
+.ov2-offer-note{ font-family:var(--sans); font-size:13px; line-height:1.6; color:rgba(243,238,226,.65); }
 .vn-vnote-circle{ position:relative; width:220px; height:220px; border-radius:50%; overflow:hidden; cursor:pointer;
   box-shadow:0 0 0 1px rgba(201,169,97,.5), 0 14px 40px rgba(0,0,0,.55), 0 0 40px rgba(233,190,100,.18); }
 .vn-vnote-circle video{ width:100%; height:100%; object-fit:cover; display:block; }
@@ -4771,7 +4777,12 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
           <div class="vn-vnote-sub" id="vn-vnote-sub" aria-live="polite"></div>
           <div class="vn-vnote-cap"><b>Повідомлення від Володимира</b><span id="vn-vnote-dur">🔊 торкнись, щоб увімкнути звук</span></div>
         </div>
-        <button class="cta-link" id="lesson-cta" type="button">Хочу свій експрес-розбір 2027</button>
+        <div class="ov2-offer">
+          <div class="ov2-offer-name">Експрес-розбір 2027 · аудіо + PDF</div>
+          <div class="ov2-offer-price"><s>999 грн</s><span>399 грн</span></div>
+          <div class="ov2-offer-note">🎁 Новорічна ціна<br>Готовність — протягом 48 годин</div>
+        </div>
+        <button class="cta-link" id="lesson-cta" type="button">Отримати за 399 грн</button>
         <a class="ov2-alt" id="lesson-tg" href="https://t.me/vnumero_manager" target="_blank" rel="noopener">Є питання? Напиши в Telegram</a>
         <div class="ov2-links">
           <button type="button" id="lesson-back">← Крок 1</button>
