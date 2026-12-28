@@ -4522,7 +4522,11 @@ main .field-row #reveal-btn{ box-shadow: inset 0 1px 0 rgba(255,248,225,.5), ins
 #readings-panel .vn-flag-list b{ font-family:var(--serif); font-weight:500; font-size:17px; color:var(--gold); min-width:24px; }
 #readings-panel .vn-flag-note{ display:block; font-size:13px; color:var(--gold-soft); margin-bottom:20px; }
 #readings-panel .vn-flag-buy{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:2px 0 22px; }
-#readings-panel .vn-flag-price{ font-family:var(--serif); font-size:34px; line-height:1; color:#f1d699; }
+#readings-panel .vn-flag-prices{ display:flex; align-items:baseline; justify-content:center; gap:14px; white-space:nowrap; margin:4px 0 2px; }
+#readings-panel .vn-flag-prices .vn-flag-price{ font-family:var(--serif) !important; font-weight:600; font-size:36px !important; line-height:1; color:#f1d699; }
+#readings-panel .vn-flag-prices .vn-flag-old{ font-size:19px !important; color:rgba(243,238,226,.5); text-decoration-thickness:1.5px; text-decoration-color:rgba(241,214,153,.8); }
+#order-price{ white-space:nowrap; }
+.vn-order-old{ font-size:.6em; font-weight:400; color:rgba(243,238,226,.5); text-decoration-thickness:1.5px; margin-right:8px; vertical-align:middle; white-space:nowrap; }
 #readings-panel .vn-flag-term{ font-size:13px; color:rgba(243,238,226,.7); }
 #readings-panel .vn-flag-gift{ display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px;
   font-family:var(--serif); font-style:italic; font-size:17px; color:#f1d699;
@@ -5012,7 +5016,8 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
             </span>
             <span class="vn-flag-note">Розрахунок індивідуальний — за твоєю датою народження.<br>Голосовий розбір + PDF.</span>
             <span class="vn-flag-buy">
-              <span class="vn-flag-gift">🎁 Новорічна ціна — <b class="vn-flag-price">399 грн</b></span>
+              <span class="vn-flag-gift">🎁 Новорічна ціна</span>
+              <span class="vn-flag-prices"><s class="vn-flag-old">999 грн</s><span class="vn-flag-price">399 грн</span></span>
               <span class="vn-flag-term">Готовність — протягом 48 годин</span>
             </span>
             <span class="cta-link vn-flag-btn">Хочу свій експрес-розбір</span>
@@ -5267,7 +5272,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
       title: 'Експрес-розбір твого 2027',
       intro: 'Головне про твій 2027 рік — коротко і по суті. Розрахунок індивідуальний — за твоєю датою народження.',
       points: ["Твоє число 2027 і головна задача року", "Кохання, гроші, удача — головні акценти", "Пастки року — і як їх обійти", "Найсильніші місяці для важливих рішень"],
-      price: { new: '399 грн', note: 'протягом 48 годин' },
+      price: { old: '999 грн', new: '399 грн', note: 'протягом 48 годин' },
       format: 'Голосовий розбір + PDF',
       ctaText: 'Замовити розбір',
       orderMessage: 'Вітаю! Хочу замовити «Експрес-розбір твого 2027» — 399 грн.'
@@ -5611,7 +5616,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
   function vnPriceText(){ return vnPriceNum() + ' грн'; }
   function vnSyncOption(){
     const d = readingDetails[orderKey] || {};
-    orderPriceEl.textContent = vnPriceText();
+    orderPriceEl.innerHTML = (d.price && d.price.old && !optOn ? '<s class="vn-order-old">' + d.price.old + '</s> ' : '') + vnPriceText();
     const kid2 = orderKey === 'momchild' && optOn;
     document.getElementById('field-name3').style.display = kid2 ? 'block' : 'none';
     document.getElementById('field-dob3').style.display = kid2 ? 'block' : 'none';
@@ -5664,7 +5669,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
     if (!orderOpenedAt) orderOpenedAt = Date.now();
     orderKey = key;
     orderProduct.textContent = data.title;
-    orderPriceEl.textContent = data.price.new;
+    orderPriceEl.innerHTML = (data.price.old ? '<s class="vn-order-old">' + data.price.old + '</s> ' : '') + data.price.new;
     orderTermEl.textContent = data.price.note ? 'Термін виконання: ' + data.price.note : '';
     vnSetupOption(data);
 
