@@ -5912,7 +5912,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
     orderSubmit.textContent = submitLabel();
 
     const msg = 'Вітаю! Я замовив/-ла «' + data.title + '». ' + payload.details + '.';
-    orderDoneTxt.textContent = 'Я особисто підготую твій розбір за ' + formCfg().datesWord + '. Ти отримаєш карту та мій аудіокоментар у ' + messenger + ' — ' + (data.price.note || 'найближчим часом') + '.';
+    orderDoneTxt.textContent = 'Я особисто підготую твій розбір за ' + formCfg().datesWord + '. Ти отримаєш PDF і мій голосовий розбір у ' + messenger + ' — ' + (data.price.note || 'найближчим часом') + '.';
     orderDoneTg.href = 'https://t.me/' + MANAGER_TELEGRAM + '?text=' + encodeURIComponent(msg);
 
     document.getElementById('order-done-title').textContent = 'Замовлення прийнято';
