@@ -101,7 +101,7 @@
       "name": "Скільки чекати після оплати?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Розбір «Як зробити 2027 найкращим роком твого життя?» — протягом 3 днів, інші розбори — протягом 5 робочих днів."
+        "text": "Експрес-розбір твого 2027 — протягом 48 годин, інші розбори — протягом 5 робочих днів."
       }
     },
     {
@@ -4527,6 +4527,7 @@ main .field-row #reveal-btn{ box-shadow: inset 0 1px 0 rgba(255,248,225,.5), ins
 #readings-panel .vn-flag-gift{ display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px;
   font-family:var(--serif); font-style:italic; font-size:17px; color:#f1d699;
   border:1px solid rgba(201,169,97,.45); background:rgba(201,169,97,.07); }
+#readings-panel .vn-flag-price{ font-weight:700; font-size:1.12em; color:#f1d699; letter-spacing:.01em; }
 #readings-panel .vn-flag-btn{ display:inline-block; pointer-events:none; }
 @media (max-width: 760px){
   #readings-panel .vn-flag-buy{ justify-content:center; flex-direction:column; align-items:center; gap:8px; }
@@ -4639,6 +4640,7 @@ a.ov2-alt{ text-decoration:none; text-align:center; box-sizing:border-box; }
 .vn-order-ask:hover{ color:#f1d699 !important; }
 /* відеокружечок */
 .vn-vnote{ display:flex; flex-direction:column; align-items:center; margin:6px 0 24px; }
+.vn-vnote[hidden]{ display:none !important; }
 .vn-vnote-circle{ position:relative; width:220px; height:220px; border-radius:50%; overflow:hidden; cursor:pointer;
   box-shadow:0 0 0 1px rgba(201,169,97,.5), 0 14px 40px rgba(0,0,0,.55), 0 0 40px rgba(233,190,100,.18); }
 .vn-vnote-circle video{ width:100%; height:100%; object-fit:cover; display:block; }
@@ -4753,7 +4755,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
         <div class="ov2-block" id="lb-fin"><b>✓ Що завершити до 1 січня</b><div id="lesson-finish"></div></div>
         <div class="ov2-block ov2-trap" id="lb-trap"><b>⚠ Пастка року</b><div id="lesson-trap"></div></div>
         <div class="ov2-bridge" id="lesson-bridge"></div>
-        <div class="vn-vnote" id="vn-vnote">
+        <div class="vn-vnote" id="vn-vnote" hidden>
           <div class="vn-vnote-circle">
             <video id="vn-vnote-video" src="video/vnote.mp4" poster="video/vnote-poster.jpg" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback muted loop preload="metadata">
               <track kind="captions" src="video/vnote.vtt" srclang="uk" default>
@@ -4765,7 +4767,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
           <div class="vn-vnote-sub" id="vn-vnote-sub" aria-live="polite"></div>
           <div class="vn-vnote-cap"><b>Повідомлення від Володимира</b><span id="vn-vnote-dur">🔊 торкнись, щоб увімкнути звук</span></div>
         </div>
-        <button class="cta-link" id="lesson-cta" type="button">Хочу свій найкращий 2027</button>
+        <button class="cta-link" id="lesson-cta" type="button">Хочу свій експрес-розбір 2027</button>
         <a class="ov2-alt" id="lesson-tg" href="https://t.me/vnumero_manager" target="_blank" rel="noopener">Є питання? Напиши в Telegram</a>
         <div class="ov2-links">
           <button type="button" id="lesson-back">← Крок 1</button>
@@ -4986,7 +4988,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
       <h2 class="panel-title">Кожен розбір я готую особисто</h2>
 
       <div class="vn-flag-wrap" id="year-2027">
-        <button class="offer-card vn-big vn-flag" type="button" data-reading="year2027" id="flag-2027">
+        <button class="offer-card vn-big vn-flag" type="button" data-reading="express" id="flag-2027">
           <span class="vn-snow" aria-hidden="true"><i class="vn-flake" style="--x:33.1%;--d:10.2s;--dl:-11.1s;--dx:-26px;--fs:15px">❅</i><i style="--x:11.0%;--d:13.7s;--dl:-15.5s;--dx:-17px;--s:2.2px"></i><i style="--x:42.1%;--d:10.9s;--dl:-9.4s;--dx:-26px;--s:3.4px"></i><i style="--x:93.0%;--d:14.0s;--dl:-9.9s;--dx:-26px;--s:3.5px"></i><i class="vn-flake" style="--x:6.8%;--d:10.8s;--dl:-9.5s;--dx:-22px;--fs:13px">❅</i><i style="--x:15.8%;--d:9.9s;--dl:-5.2s;--dx:19px;--s:2.5px"></i><i style="--x:57.8%;--d:14.1s;--dl:-6.3s;--dx:3px;--s:2.2px"></i><i style="--x:7.7%;--d:10.6s;--dl:-11.6s;--dx:-4px;--s:2.8px"></i><i class="vn-flake" style="--x:58.2%;--d:12.6s;--dl:-5.1s;--dx:18px;--fs:15px">❅</i><i style="--x:76.9%;--d:9.7s;--dl:-5.1s;--dx:-0px;--s:2.9px"></i><i style="--x:45.1%;--d:13.9s;--dl:-1.2s;--dx:1px;--s:2.4px"></i><i style="--x:34.8%;--d:16.5s;--dl:-7.2s;--dx:28px;--s:2.2px"></i><i class="vn-flake" style="--x:55.6%;--d:15.3s;--dl:-13.9s;--dx:-10px;--fs:13px">❅</i><i style="--x:59.1%;--d:13.6s;--dl:-7.8s;--dx:20px;--s:4.4px"></i><i style="--x:47.5%;--d:14.3s;--dl:-1.0s;--dx:12px;--s:3.6px"></i><i style="--x:97.3%;--d:15.6s;--dl:-4.8s;--dx:-7px;--s:3.7px"></i><i class="vn-flake" style="--x:4.2%;--d:12.7s;--dl:-2.9s;--dx:-23px;--fs:11px">❅</i><i style="--x:22.9%;--d:11.3s;--dl:-12.6s;--dx:-6px;--s:4.3px"></i><i style="--x:49.7%;--d:10.3s;--dl:-6.8s;--dx:-13px;--s:2.3px"></i><i style="--x:43.3%;--d:13.4s;--dl:-12.0s;--dx:29px;--s:3.7px"></i><i class="vn-flake" style="--x:38.5%;--d:10.8s;--dl:-1.4s;--dx:-21px;--fs:15px">❅</i><i style="--x:24.4%;--d:12.9s;--dl:-10.0s;--dx:-14px;--s:2.0px"></i></span>
           <span class="vn-flag-ico" aria-hidden="true">
             <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
@@ -4999,23 +5001,21 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
           </span>
           <span class="vn-flag-body">
             <span class="vn-flag-badge"><span aria-hidden="true">❄</span> Хіт сезону</span>
-            <h3>Як зробити 2027 найкращим роком твого життя?</h3>
-            <span class="offer-key">Прогноз на кожен місяць і кармічний урок року</span>
-            <span class="vn-flag-desc">Твій рік місяць за місяцем: куди рухатись, що складеться легко і як пройти випробування.</span>
+            <h3>Експрес-розбір твого 2027</h3>
+            <span class="offer-key">Аудіо + PDF за твоєю датою народження</span>
+            <span class="vn-flag-desc">Головне про твій рік — коротко і по суті: на що спертися, чого остерігатися і коли діяти.</span>
             <span class="vn-flag-list">
-              <span><b>01</b>Твій кармічний урок 2027 — і як його пройти</span>
-              <span><b>02</b>Прогноз на кожен місяць: коли діяти, а коли зупинитися</span>
-              <span><b>03</b>Кохання, фінанси, удача — що чекає у 2027</span>
-              <span><b>04</b>Родові програми й сценарії, які можуть повторитися цього року</span>
-              <span><b>05</b>Можливі труднощі — і як їх пройти</span>
-              <span><b>06</b>Особистий календар змін на весь рік</span>
+              <span><b>01</b>Твоє число 2027 і головна задача року</span>
+              <span><b>02</b>Кохання, гроші, удача — головні акценти</span>
+              <span><b>03</b>Пастки року — і як їх обійти</span>
+              <span><b>04</b>Найсильніші місяці для важливих рішень</span>
             </span>
-            <span class="vn-flag-note">Розрахунок індивідуальний — за твоєю датою народження.<br>PDF-розбір + особистий голосовий коментар.</span>
+            <span class="vn-flag-note">Розрахунок індивідуальний — за твоєю датою народження.<br>Голосовий розбір + PDF.</span>
             <span class="vn-flag-buy">
-              <span class="vn-flag-gift">🎁 Спеціальна ціна — до 31 грудня</span>
-              <span class="vn-flag-term">Готовність — протягом 3 днів</span>
+              <span class="vn-flag-gift">🎁 Новорічна ціна — <b class="vn-flag-price">399 грн</b></span>
+              <span class="vn-flag-term">Готовність — протягом 48 годин</span>
             </span>
-            <span class="cta-link vn-flag-btn">Хочу свій найкращий 2027</span>
+            <span class="cta-link vn-flag-btn">Хочу свій експрес-розбір</span>
           </span>
         </button>
       </div>
@@ -5090,7 +5090,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
         </details>
         <details class="faq-item">
           <summary>Скільки чекати після оплати?</summary>
-          <p>Розбір «Як зробити 2027 найкращим роком твого життя?» — протягом 3 днів, інші розбори — протягом 5 робочих днів. Консультацію призначаємо на зручний для тебе час.</p>
+          <p>Експрес-розбір твого 2027 — протягом 48 годин, інші розбори — протягом 5 робочих днів. Консультацію призначаємо на зручний для тебе час.</p>
         </details>
         <details class="faq-item">
           <summary>Що потрібно від мене?</summary>
@@ -5106,7 +5106,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
     <section class="panel reveal-on-scroll final-cta">
       <h2 class="panel-title">Як зробити 2027 найкращим роком твого життя?</h2>
       <p class="panel-body vn-final-sub">Дізнайся, поки рік не почався — і зустрінь його підготовленим.</p>
-      <button class="cta-link" id="final-2027" type="button">Хочу свій найкращий 2027</button>
+      <button class="cta-link" id="final-2027" type="button">Хочу свій експрес-розбір</button>
     </section>
   </main>
 
@@ -5263,6 +5263,15 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
   }
 
   const readingDetails = {
+    express: {
+      title: 'Експрес-розбір твого 2027',
+      intro: 'Головне про твій 2027 рік — коротко і по суті. Розрахунок індивідуальний — за твоєю датою народження.',
+      points: ["Твоє число 2027 і головна задача року", "Кохання, гроші, удача — головні акценти", "Пастки року — і як їх обійти", "Найсильніші місяці для важливих рішень"],
+      price: { new: '399 грн', note: 'протягом 48 годин' },
+      format: 'Голосовий розбір + PDF',
+      ctaText: 'Замовити розбір',
+      orderMessage: 'Вітаю! Хочу замовити «Експрес-розбір твого 2027» — 399 грн.'
+    },
     year2027: {
       title: 'Як зробити 2027 найкращим роком твого життя?',
       intro: 'Розбір твого 2027 року місяць за місяцем разом із кармічним уроком року. Розрахунок індивідуальний — за твоєю датою народження.',
@@ -5383,6 +5392,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
   const MONO_PAY = true;
 
   const PAYMENT_LINKS = {
+    express:      '',
     year2027:     '',
     karma:        '',
     momchild:     '',
@@ -6003,7 +6013,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
   }, true));
   // фінальна кнопка внизу відкриває розбір 2027
   // картка-хіт уже показує все — одразу форма замовлення, без проміжного вікна
-  ['final-2027', 'flag-2027'].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener('click', () => openOrderModal('year2027')); });
+  ['final-2027', 'flag-2027'].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener('click', () => openOrderModal('express')); });
   // трафік з відео про дитину (utm_campaign=child): «Мама і дитина» — перша серед карток під флагманом
   (function(){
     try {
@@ -6172,7 +6182,7 @@ footer .footer-copyright{ font-size:12px !important; color:rgba(243,238,226,.55)
   };
   document.getElementById('lesson-cta').addEventListener('click', () => {
     lessonReturnTop = document.querySelector('.result-overlay-inner').scrollTop;
-    closeOverlay(); setTimeout(() => openOrderModal('year2027'), 250);
+    closeOverlay(); setTimeout(() => openOrderModal('express'), 250);
   });
   // закрили крок 2 хрестиком — більше не повертаємо
   resultClose.addEventListener('click', () => { lessonReturnTop = null; });
